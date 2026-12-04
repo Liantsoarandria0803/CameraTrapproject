@@ -498,6 +498,9 @@
     .finding i { color: #fff; background: var(--ink); }
     .table-image { border: 1px solid var(--line); border-radius: 10px; }
     .next-callout { border: 1.5px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: 650 clamp(18px, 1.8vw, 26px)/1.45 var(--sans); }
+    .next-actions { display: grid; gap: 10px; max-width: 720px; margin: clamp(16px, 2.5vh, 26px) 0 0; padding: 0; list-style: none; counter-reset: next-step; }
+    .next-actions li { position: relative; padding: 13px 16px 13px 48px; border-left: 2px solid var(--ink); background: #f5f7fa; color: var(--ink); font-size: clamp(15px, 1.3vw, 20px); line-height: 1.4; counter-increment: next-step; }
+    .next-actions li::before { content: counter(next-step, decimal-leading-zero); position: absolute; left: 15px; top: 50%; color: var(--muted); font-size: 11px; font-weight: 700; transform: translateY(-50%); }
     .thankyou { min-height: 64vh; border-radius: 12px; }
     .thankyou:before { background: linear-gradient(90deg, rgba(10,17,33,.86), rgba(10,17,33,.36), rgba(10,17,33,.75)), url("assets/image16.jpeg") center 48% / cover; }
     .thankyou:after { inset: 15px; border-color: rgba(255,255,255,.55); border-radius: 8px; }
@@ -635,6 +638,9 @@
       .image-caption { font-size: 7px; }
       .next-layout { grid-template-columns: 1fr .5fr; gap: 8px; }
       .next-callout { padding: 9px; font-size: 13px; }
+      .next-actions { gap: 6px; margin-top: 10px; }
+      .next-actions li { padding: 8px 8px 8px 31px; font-size: 10px; }
+      .next-actions li::before { left: 9px; font-size: 8px; }
       .portrait { max-height: 40vh; }
       .thankyou { min-height: 64vh; }
       .bottom-bar { padding: 0 18px; }
@@ -915,7 +921,15 @@
 
       <section class="slide" aria-label="Slide 9 of 10: next steps">
         <div class="slide-inner next-layout">
-          <div><p class="eyebrow">07 · Next step</p><h2>What to do <span class="accent">next?</span></h2><p class="subtitle">Build on a compact image classifier and explore a new way to focus on relevant visual features.</p><div class="next-callout">“Try an Attention architecture and challenge to compress it !?”</div></div>
+          <div>
+            <p class="eyebrow">07 · Next steps</p>
+            <h2>What to do <span class="accent">next?</span></h2>
+            <p class="subtitle">Expand model capacity, investigate further compression, and validate performance on physical hardware.</p>
+            <ol class="next-actions">
+              <li>Explore larger models and investigate further compression.</li>
+              <li>Test inference on a real MCU device.</li>
+            </ol>
+          </div>
           <img class="portrait" src="assets/image15.jpeg" alt="Project presenter cutout">
         </div>
       </section>
