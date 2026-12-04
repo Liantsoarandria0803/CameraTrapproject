@@ -366,11 +366,14 @@
     .cover-title span { display: inline; }
     .cover-title span:after { content: " "; }
     .cover-title span:last-child { color: var(--ink); }
+    .team-name { margin: 16px 0 0; color: var(--ink); font-size: clamp(16px, 1.25vw, 21px); font-weight: 700; letter-spacing: .045em; }
     .cover-logo { width: 48px; height: 48px; margin: 0 0 28px; }
     .cover-photo { width: min(38vw, 575px); border: 0; border-radius: 14px; box-shadow: none; }
     .cover-photo:before, .cover-photo:after { display: none; }
     .cover-photo img { filter: none; }
-    .authors { margin-top: 28px; color: var(--muted); font-size: clamp(14px, 1.1vw, 18px); line-height: 1.8; }
+    .authors { margin-top: 9px; color: var(--muted); font-size: clamp(14px, 1.1vw, 18px); line-height: 1.8; }
+    .slide.active .team-name { animation: contentRise .5s cubic-bezier(.2,.75,.25,1) 100ms both; }
+    .slide.active .authors { animation: contentRise .5s cubic-bezier(.2,.75,.25,1) 170ms both; }
     .metric-grid { gap: 0; margin-top: clamp(65px, 12vh, 145px); }
     .metric-card { min-height: 180px; padding: 12px 30px 12px 0; border: 0; border-radius: 0; background: transparent; }
     .metric-card:not(:last-child) { margin-right: 30px; border-right: 1px solid var(--line); }
@@ -753,12 +756,13 @@
     </header>
 
     <div class="slides" id="slides">
-      <section class="slide active" aria-label="Slide 1 of 10: title">
+      <section class="slide active" aria-label="Slide 1 of 10: Animal Camera Trap MCU, Wildframe AI team">
         <div class="slide-inner cover-layout">
           <div>
             <img class="cover-logo" src="assets/image1.png" alt="Karoo project mark">
             <p class="eyebrow">Embedded vision · Capstone project</p>
-            <h1 class="cover-title"><span>Wildframe</span><span>AI</span></h1>
+            <h1 class="cover-title"><span>Animal</span><span>Camera Trap</span><span>— MCU</span></h1>
+            <p class="team-name">Wildframe AI</p>
             <p class="authors">Nzisa Muthini Cate&nbsp; · &nbsp;RALAIKOTO M. S. Nadia&nbsp; · &nbsp;Brummel Duasenge&nbsp; · &nbsp;Liantsoa Rantoniaina RANDRIANASIMBOLARIVELO</p>
           </div>
           <div class="cover-photo"><img src="assets/image7.png" alt="Antelope photographed in the Karoo landscape"></div>
