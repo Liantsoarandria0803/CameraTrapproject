@@ -479,15 +479,21 @@
     .chart-frame img { width: 100%; max-height: min(43vh, 410px); object-fit: contain; }
     .slide6-foot { color: var(--muted); }
     .estimate-layout { display: block; }
-    .estimate-table-wrap { margin-top: clamp(22px, 4vh, 42px); border-top: 2px solid var(--ink); }
+    .estimate-table-wrap { margin-top: clamp(12px, 2vh, 22px); border-top: 2px solid var(--ink); }
     .estimate-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-    .estimate-table th { padding: 13px 10px; color: var(--muted); font-size: clamp(10px, .78vw, 13px); font-weight: 600; line-height: 1.35; text-align: left; vertical-align: bottom; }
-    .estimate-table td { padding: 17px 10px; border-top: 1px solid #e2e7ee; color: var(--soft); font-size: clamp(12px, .95vw, 16px); line-height: 1.4; vertical-align: top; }
+    .estimate-table th { padding: 8px 10px; color: var(--muted); font-size: clamp(10px, .78vw, 13px); font-weight: 600; line-height: 1.35; text-align: left; vertical-align: bottom; }
+    .estimate-table td { padding: 10px 10px; border-top: 1px solid #e2e7ee; color: var(--soft); font-size: clamp(12px, .95vw, 16px); line-height: 1.4; vertical-align: top; }
     .estimate-table tbody tr:nth-child(even) { background: #f7f9fc; }
     .estimate-table td:first-child { color: var(--ink); font-weight: 700; }
     .estimate-table .estimate-value { white-space: nowrap; }
     .estimate-table .estimate-copy { overflow-wrap: anywhere; }
-    .estimate-note { margin: 17px 0 0; color: var(--muted); font-size: clamp(10px, .75vw, 12px); }
+    .estimate-note { margin: 8px 0 0; color: var(--muted); font-size: clamp(10px, .75vw, 12px); }
+    .experiment-findings { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.8vw, 22px); margin-top: clamp(12px, 2vh, 20px); }
+    .experiment-panel { min-width: 0; padding: 10px 14px; border-top: 2px solid var(--ink); background: #f7f9fc; }
+    .experiment-panel h3 { margin: 0 0 6px; color: var(--ink); font-size: clamp(12px, .9vw, 15px); }
+    .experiment-panel ul { display: grid; gap: 4px; margin: 0; padding-left: 17px; }
+    .experiment-panel li { color: var(--soft); font-size: clamp(10px, .76vw, 13px); line-height: 1.32; }
+    .experiment-kicker { margin: 0 0 2px; color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .slide.active .estimate-table tbody tr { animation: contentRise .45s cubic-bezier(.2,.75,.25,1) both; }
     .slide.active .estimate-table tbody tr:nth-child(2) { animation-delay: 90ms; }
     .slide.active .estimate-table tbody tr:nth-child(3) { animation-delay: 180ms; }
@@ -694,16 +700,37 @@
       .belief-layout { gap: 24px; }
     }
     @media (max-width: 760px) {
-      .estimate-table th { padding: 10px 6px; }
-      .estimate-table td { padding: 12px 6px; }
+      .estimate-table th { padding: 8px 6px; }
+      .estimate-table td { padding: 9px 6px; }
     }
     @media (max-width: 620px) {
-      .estimate-table-wrap { margin-top: 20px; }
+      .estimate-table-wrap { margin-top: 12px; }
       .estimate-table th { padding: 6px 3px; font-size: 7px; line-height: 1.25; }
       .estimate-table td { padding: 9px 3px; font-size: 8px; line-height: 1.3; }
       .estimate-table .estimate-copy { font-size: 7px; }
       .estimate-table .estimate-value { font-size: 7.5px; }
-      .estimate-note { margin-top: 10px; font-size: 7px; }
+      .estimate-note { margin-top: 6px; font-size: 7px; }
+      .experiment-findings { gap: 6px; margin-top: 8px; }
+      .experiment-panel { padding: 7px 8px; }
+      .experiment-panel h3 { margin-bottom: 4px; font-size: 8px; }
+      .experiment-panel ul { gap: 3px; padding-left: 12px; }
+      .experiment-panel li { font-size: 7px; line-height: 1.22; }
+      .experiment-kicker { font-size: 6px; }
+    }
+    @media (max-width: 480px) {
+      .experiment-findings { grid-template-columns: 1fr; }
+      .experiment-panel { padding: 7px 9px; }
+      .experiment-panel h3 { font-size: 9px; }
+      .experiment-panel li { font-size: 8px; }
+    }
+    @media (max-height: 760px) and (min-width: 621px) {
+      .estimate-table-wrap { margin-top: 10px; }
+      .estimate-table th, .estimate-table td { padding: 6px 7px; }
+      .estimate-note { margin-top: 5px; }
+      .experiment-findings { gap: 10px; margin-top: 9px; }
+      .experiment-panel { padding: 7px 10px; }
+      .experiment-panel ul { gap: 2px; }
+      .experiment-panel li { font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -916,6 +943,25 @@
             </table>
           </div>
           <p class="estimate-note">MCU values are estimates; CPU median and p99 timings are measured on the listed host and runtime.</p>
+          <div class="experiment-findings">
+            <section class="experiment-panel" aria-labelledby="prior-expectations-title">
+              <h3 id="prior-expectations-title">Prior Expectations</h3>
+              <ul>
+                <li>Higher resource consumption &rarr; Better animal recall.</li>
+                <li>More complex models &rarr; Better feature extraction and classification.</li>
+                <li>Lightweight models &rarr; Lower classification performance.</li>
+              </ul>
+            </section>
+            <section class="experiment-panel" aria-labelledby="observed-results-title">
+              <p class="experiment-kicker">After Experiments</p>
+              <h3 id="observed-results-title">Observed Results</h3>
+              <ul>
+                <li>Similar animal recall across all models (90.46%&ndash;93.68%).</li>
+                <li>Higher computational complexity does not necessarily lead to significantly better performance.</li>
+                <li>Lightweight models achieve competitive recall while using fewer resources.</li>
+              </ul>
+            </section>
+          </div>
         </div>
       </section>
 
