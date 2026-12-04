@@ -478,6 +478,19 @@
     .chart-frame { display: flex; min-width: 0; align-items: center; justify-content: center; padding: 7px; border: 1px solid #dfe4eb; border-radius: 8px; background: #fff; box-shadow: none; }
     .chart-frame img { width: 100%; max-height: min(43vh, 410px); object-fit: contain; }
     .slide6-foot { color: var(--muted); }
+    .estimate-layout { display: block; }
+    .estimate-table-wrap { margin-top: clamp(22px, 4vh, 42px); border-top: 2px solid var(--ink); }
+    .estimate-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .estimate-table th { padding: 13px 10px; color: var(--muted); font-size: clamp(10px, .78vw, 13px); font-weight: 600; line-height: 1.35; text-align: left; vertical-align: bottom; }
+    .estimate-table td { padding: 17px 10px; border-top: 1px solid #e2e7ee; color: var(--soft); font-size: clamp(12px, .95vw, 16px); line-height: 1.4; vertical-align: top; }
+    .estimate-table tbody tr:nth-child(even) { background: #f7f9fc; }
+    .estimate-table td:first-child { color: var(--ink); font-weight: 700; }
+    .estimate-table .estimate-value { white-space: nowrap; }
+    .estimate-table .estimate-copy { overflow-wrap: anywhere; }
+    .estimate-note { margin: 17px 0 0; color: var(--muted); font-size: clamp(10px, .75vw, 12px); }
+    .slide.active .estimate-table tbody tr { animation: contentRise .45s cubic-bezier(.2,.75,.25,1) both; }
+    .slide.active .estimate-table tbody tr:nth-child(2) { animation-delay: 90ms; }
+    .slide.active .estimate-table tbody tr:nth-child(3) { animation-delay: 180ms; }
     .belief-layout { gap: 42px; }
     .belief { border-color: var(--line); border-radius: 8px; background: #fff; color: var(--soft); }
     .belief b { color: var(--ink); font-weight: 700; }
@@ -674,6 +687,18 @@
       .chart-frame img { max-height: 34vh; }
       .belief-layout { gap: 24px; }
     }
+    @media (max-width: 760px) {
+      .estimate-table th { padding: 10px 6px; }
+      .estimate-table td { padding: 12px 6px; }
+    }
+    @media (max-width: 620px) {
+      .estimate-table-wrap { margin-top: 20px; }
+      .estimate-table th { padding: 6px 3px; font-size: 7px; line-height: 1.25; }
+      .estimate-table td { padding: 9px 3px; font-size: 8px; line-height: 1.3; }
+      .estimate-table .estimate-copy { font-size: 7px; }
+      .estimate-table .estimate-value { font-size: 7.5px; }
+      .estimate-note { margin-top: 10px; font-size: 7px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -837,23 +862,54 @@
         </div>
       </section>
 
-      <section class="slide" aria-label="Slide 8 of 10: experimentation and results">
-        <div class="slide-inner belief-layout">
-          <div>
-            <p class="eyebrow">06 · What we learned</p>
-            <h2>Experimentation<br>and Results</h2>
-            <div class="belief-stack">
-              <div class="belief"><b>Prior belief</b><br>Higher resource consumption → better animal recall.</div>
-              <div class="belief"><b>Prior belief</b><br>More complex models → better feature extraction.</div>
-              <div class="belief"><b>Prior belief</b><br>Lightweight models → lower classification performance.</div>
-            </div>
-            <div class="findings">
-              <div class="finding"><i>✓</i><span>Animal recall is relatively similar across models.</span></div>
-              <div class="finding"><i>✓</i><span>Lightweight models perform well with fewer resources.</span></div>
-              <div class="finding"><i>✓</i><span>Complex feature extraction is unnecessary for this task.</span></div>
-            </div>
+      <section class="slide" aria-label="Slide 8 of 10: Estimation vs réalité">
+        <div class="slide-inner estimate-layout">
+          <h2>Estimation vs réalité</h2>
+          <div class="estimate-table-wrap">
+            <table class="estimate-table">
+              <caption class="sr-only">Estimated MCU latency compared with measured CPU median and p99 inference times.</caption>
+              <colgroup>
+                <col style="width:16%"><col style="width:27%"><col style="width:14%"><col style="width:14%"><col style="width:12%"><col style="width:17%">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Design</th>
+                  <th scope="col">Checkpoint</th>
+                  <th scope="col">MCU estimate<br>(ms)</th>
+                  <th scope="col">CPU median<br>(ms)</th>
+                  <th scope="col">CPU p99<br>(ms)</th>
+                  <th scope="col">Host</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Standard CNN</td>
+                  <td class="estimate-copy">v4 gray 32 &middot; PTQ s0</td>
+                  <td class="estimate-value">4.0563</td>
+                  <td class="estimate-value">0.0696</td>
+                  <td class="estimate-value">0.1403</td>
+                  <td class="estimate-copy">Colab CPU &middot; Python ORT</td>
+                </tr>
+                <tr>
+                  <td>Slim MobileNetV2</td>
+                  <td class="estimate-copy">gray 64 &middot; E0/s2 &middot; W7/A8 QAT</td>
+                  <td class="estimate-value">58.6982</td>
+                  <td class="estimate-value">0.1179</td>
+                  <td class="estimate-value">0.1794</td>
+                  <td class="estimate-copy">x86-64 &middot; ORT C API</td>
+                </tr>
+                <tr>
+                  <td>Wide depthwise CNN</td>
+                  <td class="estimate-copy">v4 RGB 32 &middot; PTQ s2</td>
+                  <td class="estimate-value">4.8275</td>
+                  <td class="estimate-value">0.0466</td>
+                  <td class="estimate-value">0.0896</td>
+                  <td class="estimate-copy">x86-64 &middot; ORT C API</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <figure><div class="table-image"><img src="assets/image14.jpeg" alt="Original model compression and deployment metrics table for Standard CNN, Depthwise CNN, Tiny, and Small S_c." data-zoom></div><figcaption class="image-caption">Original comparison table retained from the PowerPoint. Select to enlarge.</figcaption></figure>
+          <p class="estimate-note">MCU values are estimates; CPU median and p99 timings are measured on the listed host and runtime.</p>
         </div>
       </section>
 
