@@ -462,14 +462,21 @@
     .state-card p { color: var(--soft); }
     .state-card:not(.ok) { border-color: #b95b58; }
     .state-card:not(.ok) strong { color: #a84c4a; }
-    .results-layout { gap: 28px; }
-    .result-tables { gap: 14px; }
-    .result-table { padding: 13px 0; border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; }
+    .results-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(14px, 1.8vw, 25px); align-items: center; }
+    .result-tables { min-width: 0; gap: clamp(5px, .7vh, 10px); }
+    .result-table { min-width: 0; padding: 6px 0; border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; }
+    .result-table h3 { margin-bottom: 4px; font-size: clamp(10px, .8vw, 13px); }
+    .result-table table { font-size: clamp(9px, .7vw, 11px); }
+    .result-table th { padding: 4px 5px; }
+    .result-table td { padding: 5px; line-height: 1.2; }
+    .result-table .key-result td { background: #f2f5f9; font-weight: 650; }
+    .result-table .key-result td:first-child { padding-left: 7px; border-left: 2px solid #334d77; }
     .result-table h3 { color: var(--ink); }
     .result-table h3 span { color: var(--muted); }
     .result-table th { color: var(--muted); }
     .result-table td { color: var(--soft); }
-    .chart-frame { padding: 9px; border: 1px solid #dfe4eb; border-radius: 8px; background: #fff; box-shadow: none; }
+    .chart-frame { display: flex; min-width: 0; align-items: center; justify-content: center; padding: 7px; border: 1px solid #dfe4eb; border-radius: 8px; background: #fff; box-shadow: none; }
+    .chart-frame img { width: 100%; max-height: min(43vh, 410px); object-fit: contain; }
     .slide6-foot { color: var(--muted); }
     .belief-layout { gap: 42px; }
     .belief { border-color: var(--line); border-radius: 8px; background: #fff; color: var(--soft); }
@@ -595,14 +602,14 @@
       .budget-marker { top: -1px; height: 5px; }
       .results-layout { grid-template-columns: 1fr; gap: 8px; }
       .result-tables { grid-template-columns: 1fr 1fr; gap: 9px; }
-      .result-table { padding: 7px 0; }
+      .result-table { padding: 5px 0; }
       .result-table h3 { font-size: 9px; }
       .result-table h3 span { font-size: 7px; }
-      .result-table table { font-size: 7px; }
-      .result-table th { font-size: 6px; }
-      .result-table th, .result-table td { padding: 3px 1px; }
-      .chart-frame { max-height: 225px; overflow: hidden; }
-      .chart-frame img { width: 100%; }
+      .result-table table { font-size: 7.5px; }
+      .result-table th { font-size: 6.5px; }
+      .result-table th, .result-table td { padding: 3px 2px; }
+      .chart-frame { height: min(27vh, 190px); max-height: none; padding: 4px; overflow: visible; }
+      .chart-frame img { width: 100%; max-height: 100%; object-fit: contain; }
       .slide6-foot { font-size: 7px; }
       .belief-layout { grid-template-columns: 1fr; gap: 9px; }
       .belief-stack { grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 9px; }
@@ -661,6 +668,10 @@
       .mobile-architecture { gap: 16px; }
       .mobile-card { padding-top: 9px; }
       .results-layout { gap: 15px; }
+      .result-tables { gap: 4px; }
+      .result-table { padding: 3px 0; }
+      .result-table th, .result-table td { padding: 3px 4px; }
+      .chart-frame img { max-height: 34vh; }
       .belief-layout { gap: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -791,12 +802,38 @@
           <h2>Recall within the <span class="accent">MCU envelope.</span></h2>
           <div class="results-layout">
             <div class="result-tables">
-              <article class="result-table"><h3>Convolutional models <span>INT8 PTQ · test set</span></h3><table><thead><tr><th>Metric</th><th>Standard</th><th>Depthwise</th></tr></thead><tbody><tr><td>Animal recall</td><td>91.32%<br>(852/933)</td><td>90.46%<br>(844/933)</td></tr><tr><td>Flash</td><td>15,202 B<br>23.2%</td><td>8,082 B<br>12.3%</td></tr><tr><td>Peak SRAM</td><td>5,120 B<br>7.81%</td><td>5,120 B<br>7.81%</td></tr><tr><td>MACs</td><td>206,912</td><td>241,376</td></tr><tr><td>Latency</td><td>4.14 ms<br>4.14%</td><td>4.83 ms<br>4.83%</td></tr></tbody></table></article>
-              <article class="result-table"><h3>MobileNetV2 variants <span>test recall · compressed S_c</span></h3><table><thead><tr><th>Metric</th><th>Tiny</th><th>Small S_c</th></tr></thead><tbody><tr><td>Compression</td><td>INT8 PTQ</td><td>W7A8_QAT</td></tr><tr><td>Animal recall</td><td>93.20%</td><td>93.68%</td></tr><tr><td>Parameters</td><td>24,578</td><td>61,514</td></tr><tr><td>Flash</td><td>26,312 B<br>40.1%</td><td>58,706 B<br>89.6%</td></tr><tr><td>Peak SRAM</td><td>20,480 B<br>31.25%</td><td>36,864 B<br>56.25%</td></tr><tr><td>MACs</td><td>1,199,232</td><td>2,934,912</td></tr><tr><td>Latency</td><td>23.98 ms<br>24.0%</td><td>58.70 ms<br>58.7%</td></tr></tbody></table></article>
+              <article class="result-table">
+                <h3>Convolutional models <span>INT8 PTQ · test set</span></h3>
+                <table>
+                  <thead><tr><th>Metric</th><th>Standard</th><th>Depthwise</th></tr></thead>
+                  <tbody>
+                    <tr><td>Animal recall</td><td>91.32%<br>(852/933)</td><td>90.46%<br>(844/933)</td></tr>
+                    <tr><td>Flash</td><td>15,202 B<br>23.2%</td><td>8,082 B<br>12.3%</td></tr>
+                    <tr><td>Peak SRAM</td><td>5,120 B<br>7.81%</td><td>5,120 B<br>7.81%</td></tr>
+                    <tr class="key-result"><td>MACs</td><td>206,912</td><td>241,376</td></tr>
+                    <tr class="key-result"><td>Latency</td><td>4.14 ms<br>4.14%</td><td>4.83 ms<br>4.83%</td></tr>
+                  </tbody>
+                </table>
+              </article>
+              <article class="result-table">
+                <h3>MobileNetV2 variants <span>all metrics · compressed S_c</span></h3>
+                <table>
+                  <thead><tr><th>Metric</th><th>Tiny</th><th>Small S_c</th></tr></thead>
+                  <tbody>
+                    <tr><td>Compression</td><td>INT8 PTQ</td><td>W7A8_QAT</td></tr>
+                    <tr><td>Animal recall</td><td>93.20%</td><td>93.68%</td></tr>
+                    <tr><td>Parameters</td><td>24,578</td><td>61,514</td></tr>
+                    <tr><td>Flash</td><td>26,312 B<br>40.1%</td><td>58,706 B<br>89.6%</td></tr>
+                    <tr><td>Peak SRAM</td><td>20,480 B<br>31.25%</td><td>36,864 B<br>56.25%</td></tr>
+                    <tr class="key-result"><td>MACs</td><td>1,199,232</td><td>2,934,912</td></tr>
+                    <tr class="key-result"><td>Latency</td><td>23.98 ms<br>24.0%</td><td>58.70 ms<br>58.7%</td></tr>
+                  </tbody>
+                </table>
+              </article>
             </div>
             <figure class="chart-frame"><img src="assets/image13.png" alt="Original chart comparing test animal recall and model size for four models; red dashed line marks the MCU Flash limit." data-zoom></figure>
           </div>
-          <div class="slide6-foot"><span>Each candidate stays below 64 KB peak SRAM and 100 ms estimated latency.</span><span>Scroll or tap the chart to enlarge.</span></div>
+          <div class="slide6-foot"><span>Latency estimate = MACs / 50 M MAC/s.</span><span>Select the chart to enlarge.</span></div>
         </div>
       </section>
 
