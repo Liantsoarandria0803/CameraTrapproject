@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Karoo Camera Trap MCU — an animated, nine-slide capstone presentation.">
+  <meta name="description" content="Karoo Camera Trap MCU — an animated, ten-slide capstone presentation.">
   <title>Karoo Camera Trap — MCU</title>
   <style>
     :root {
@@ -314,9 +314,44 @@
     .slides { inset: 8.4vh 0 5.2vh; }
     .slide { inset: 0; overflow: hidden; overscroll-behavior: none; padding: 2vh 5.75vw 1vh; align-items: stretch; }
     .slide.active { animation: refFade .34s ease both; }
-    .slide.leaving { animation: refFadeOut .18s ease both; }
+    .slide.active.enter-from-right { animation: slideFromRight .48s cubic-bezier(.2,.75,.25,1) both; }
+    .slide.active.enter-from-left { animation: slideFromLeft .48s cubic-bezier(.2,.75,.25,1) both; }
+    .slide.leaving { animation: refFadeOut .22s ease both; }
+    .slide.leaving.leave-to-left { animation: slideToLeft .22s ease both; }
+    .slide.leaving.leave-to-right { animation: slideToRight .22s ease both; }
     @keyframes refFade { from { opacity: 0; } to { opacity: 1; } }
     @keyframes refFadeOut { to { opacity: 0; } }
+    @keyframes slideFromRight { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideFromLeft { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideToLeft { to { opacity: 0; transform: translateX(-22px); } }
+    @keyframes slideToRight { to { opacity: 0; transform: translateX(22px); } }
+    @keyframes contentRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes titleLine { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes photoFocus { from { opacity: .55; transform: scale(1.055); } to { opacity: 1; transform: scale(1); } }
+    @keyframes stageReveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes growResource { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes zoomImageIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+    .slide.active .slide-inner > * { animation: contentRise .5s cubic-bezier(.2,.75,.25,1) both; }
+    .slide.active .slide-inner > :nth-child(2) { animation-delay: 70ms; }
+    .slide.active .slide-inner > :nth-child(3) { animation-delay: 130ms; }
+    .slide.active .slide-inner > :nth-child(4) { animation-delay: 190ms; }
+    .slide.active .slide-inner > :nth-child(5) { animation-delay: 250ms; }
+    .slide.active .cover-layout > * { animation: contentRise .58s cubic-bezier(.2,.75,.25,1) both; }
+    .slide.active .cover-layout > :nth-child(2) { animation-delay: 130ms; }
+    .slide.active .cover-title span { animation: titleLine .55s cubic-bezier(.2,.75,.25,1) both; }
+    .slide.active .cover-title span:nth-child(2) { animation-delay: 90ms; }
+    .slide.active .cover-title span:nth-child(3) { animation-delay: 180ms; }
+    .slide.active .cover-photo img { animation: photoFocus .8s cubic-bezier(.2,.75,.25,1) both; }
+    .slide.active .metric-card, .slide.active .candidate, .slide.active .arch-card { animation: contentRise .5s cubic-bezier(.2,.75,.25,1) both; }
+    .slide.active .metric-card:nth-child(2), .slide.active .candidate:nth-child(2), .slide.active .arch-card:nth-child(2) { animation-delay: 90ms; }
+    .slide.active .metric-card:nth-child(3), .slide.active .candidate:nth-child(3) { animation-delay: 180ms; }
+    .slide.active .metric-card:nth-child(4) { animation-delay: 270ms; }
+    .slide.active .architecture-svg .arch-stage { transform-box: fill-box; transform-origin: center; animation: stageReveal .42s cubic-bezier(.2,.75,.25,1) both; animation-delay: var(--stage-delay, 0ms); }
+    .slide.active .resource-fill, .slide.active .resource-before, .slide.active .resource-after { transform: scaleX(0); transform-origin: left center; animation: growResource .85s cubic-bezier(.2,.8,.2,1) both; }
+    .slide.active .resource-before { animation-delay: 100ms; }
+    .slide.active .resource-after { animation-delay: 220ms; }
+    .section-nav button span { transform-origin: left center; transition: background .25s ease, transform .32s cubic-bezier(.2,.8,.2,1); }
+    .section-nav button[aria-current="true"] span { transform: scaleX(1.025); }
     .slide-inner { width: min(100%, 1700px); min-height: 100%; margin: auto; }
     h1, h2, h3 { color: var(--ink); font-family: var(--sans); font-weight: 720; letter-spacing: -.035em; }
     h1 { max-width: 1050px; margin-bottom: 0; font-size: clamp(42px, 4vw, 70px); line-height: 1.08; }
@@ -458,6 +493,7 @@
     .zoom { background: rgba(17,27,50,.88); }
     .zoom img { box-shadow: none; }
     .zoom.open { animation: refFade .2s ease both; }
+    .zoom.open img { animation: zoomImageIn .32s cubic-bezier(.2,.75,.25,1) both; }
     @media (max-width: 900px) {
       .topbar { inset-inline: 4vw; }
       .slides { inset: 76px 0 48px; }
@@ -800,7 +836,7 @@
       <div class="bottom-brand">KAROO CAMERA TRAP · MCU</div>
       <nav class="controls" aria-label="Slide navigation">
         <button class="text-arrow" id="prevBtn" type="button" aria-label="Previous slide">←</button>
-        <span class="slide-count" id="slideCount">01 / 09</span>
+        <span class="slide-count" id="slideCount">01 / 10</span>
         <button class="text-arrow" id="nextBtn" type="button" aria-label="Next slide">→</button>
       </nav>
     </footer>
@@ -817,6 +853,7 @@
       const zoom = document.getElementById('zoom');
       const zoomImage = zoom.querySelector('img');
       let current = 0;
+      let transitionCleanup;
       const MUL = '\u00d7', ARROW = '\u2192';
       const tensor = (title,sub,kind,ch,side,stride=null,color='blue',shape=null) => ({title,sub,kind,channels:ch ? `${ch} ch` : '',shape:shape || `${ch} ${MUL} ${side} ${MUL} ${side}`,spatial:side,stride,color});
       const input = side => tensor('Input','Grayscale','input',1,side,null,'blue',`1 ${MUL} ${side} ${MUL} ${side}`);
@@ -854,7 +891,7 @@
         });
         stages.forEach((s,i)=>{
           const x=cx(i), headW=step-8;
-          out+=`<g>${rect(x-headW/2,5,headW,40,'#e7ecf7','#e7ecf7',4)}`;
+          out+=`<g class="arch-stage" style="--stage-delay:${Math.min(i*32,360)}ms">${rect(x-headW/2,5,headW,40,'#e7ecf7','#e7ecf7',4)}`;
           out+=text(x,22,s.title,12,700);
           if(s.sub)out+=text(x,36,s.sub,8,400,'#253653');
           if(s.channels){out+=rect(x-34,55,68,20,'#fff9e8','#7891b7',10)+text(x,69,s.channels,10,700);}
@@ -889,11 +926,16 @@
       function show(index) {
         const target = Math.max(0, Math.min(slides.length - 1, index));
         if (target === current) return;
+        window.clearTimeout(transitionCleanup);
+        slides.forEach(slide => slide.classList.remove('leaving', 'leave-to-left', 'leave-to-right', 'enter-from-left', 'enter-from-right'));
+        const forward = target > current;
         const old = slides[current];
-        old.classList.remove('active'); old.classList.add('leaving');
-        window.setTimeout(() => old.classList.remove('leaving'), 300);
+        old.classList.remove('active'); old.classList.add('leaving', forward ? 'leave-to-left' : 'leave-to-right');
         current = target;
-        slides[current].classList.add('active');
+        slides[current].classList.add('active', forward ? 'enter-from-right' : 'enter-from-left');
+        transitionCleanup = window.setTimeout(() => {
+          slides.forEach(slide => slide.classList.remove('leaving', 'leave-to-left', 'leave-to-right', 'enter-from-left', 'enter-from-right'));
+        }, 520);
         count.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
         sectionButtons.forEach((button, i) => button.setAttribute('aria-current', String(i === slideSections[current])));
         prev.disabled = current === 0; next.disabled = current === slides.length - 1;
